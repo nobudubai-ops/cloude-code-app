@@ -31,12 +31,11 @@ export const company = {
   tel: '●●●-●●●-●●●●',
 }
 
-// 信用指標(登記簿・事業実態に基づく数値。銀行・取引先向けの信頼提示)
-export const stats = [
-  { value: 2021, suffix: '', label: '設立', unit: '年' },
-  { value: 3809, suffix: '', label: '資本金', unit: '万円', comma: true },
-  { value: 4, suffix: '', label: '事業領域', unit: '領域' },
-  { value: 4, suffix: '', label: '展開エリア', unit: 'エリア' },
+// トップの切り替わる背景写真(上から順にループ)
+export const heroImages = [
+  '/images/villa-hero.jpg',
+  '/images/hakodate-bay.jpg',
+  '/images/bedroom.jpg',
 ]
 
 // 展開エリア(グローバル・リーチ表示用)
@@ -45,6 +44,28 @@ export const locations = [
   { ja: 'ドバイ', en: 'DUBAI' },
   { ja: 'インドネシア', en: 'INDONESIA' },
   { ja: 'ハワイ', en: 'HAWAII' },
+]
+
+// 全画面ショーケース(私たちが目指す滞在・住まいのイメージ)
+export const showcase = [
+  {
+    en: 'THE VIEW',
+    title: '函館の光を、独り占めする。',
+    body: '街と海の灯りを見下ろす、特等席のような住まいと滞在を。',
+    image: '/images/view-living.jpg',
+  },
+  {
+    en: 'THE NORTH STAR',
+    title: '北の星とともに。',
+    body: '社名の由来である北極星、そして星の街・函館。私たちの原点です。',
+    image: '/images/star-fort.jpg',
+  },
+  {
+    en: 'THE RETREAT',
+    title: '湯とともに、ほどける時間。',
+    body: '夜景を望む湯浴み。函館ならではの滞在体験をかたちにしていきます。',
+    image: '/images/onsen.jpg',
+  },
 ]
 
 export const services = [
@@ -64,7 +85,7 @@ export const services = [
     title: '宿泊事業',
     body: '函館の魅力を活かした宿泊事業に取り組んでいます。旅館・民泊などを通じて、地域を訪れる方々に新しい滞在体験をお届けします。',
     icon: 'inn',
-    image: '/images/spa.jpg',
+    image: '/images/sauna.jpg',
   },
   {
     title: 'パートナーシップ',
@@ -88,5 +109,11 @@ export const properties = [
     caption: '住まいのイメージ',
     note: '落ち着いた住環境と眺望を大切にした住まいづくりを心がけています。',
     image: '/images/interior.jpg',
+  },
+  {
+    name: 'ヴィラ・滞在',
+    caption: '滞在のイメージ',
+    note: '函館の景色に溶け込む、上質な滞在のかたちを描いています。',
+    image: '/images/villa-day.jpg',
   },
 ]

@@ -3,8 +3,9 @@ import {
   company,
   services,
   properties,
-  stats,
   locations,
+  showcase,
+  heroImages,
 } from './data/company'
 import './App.css'
 
@@ -187,6 +188,18 @@ function HeroTitle({ text }: { text: string }) {
 
 function Hero() {
   const bgRef = useRef<HTMLDivElement>(null)
+  const [slide, setSlide] = useState(0)
+
+  // 写真のクロスフェード切り替え
+  useEffect(() => {
+    if (prefersReduced()) return
+    const t = setInterval(
+      () => setSlide((i) => (i + 1) % heroImages.length),
+      6500,
+    )
+    return () => clearInterval(t)
+  }, [])
+
   useEffect(() => {
     if (prefersReduced()) return
     let raf = 0
@@ -195,7 +208,7 @@ function Hero() {
       raf = requestAnimationFrame(() => {
         const y = window.scrollY
         if (bgRef.current && y < window.innerHeight) {
-          bgRef.current.style.transform = `translateY(${y * 0.28}px) scale(1.06)`
+          bgRef.current.style.transform = `translateY(${y * 0.28}px)`
         }
       })
     }
@@ -208,7 +221,16 @@ function Hero() {
 
   return (
     <section id="top" className="hero">
-      <div className="hero-bg" ref={bgRef} aria-hidden="true" />
+      <div className="hero-bg" ref={bgRef} aria-hidden="true">
+        {heroImages.map((src, i) => (
+          <div
+            key={src}
+            className={`hero-slide ${i === slide ? 'is-active' : ''}`}
+            style={{ backgroundImage: `url(${src})` }}
+          />
+        ))}
+        <div className="hero-shade" />
+      </div>
       <div className="hero-sky" aria-hidden="true">
         <span className="polaris" />
         <span className="cityglow" />
@@ -227,67 +249,69 @@ function Hero() {
           </a>
         </div>
       </div>
-      <a className="hero-scroll" href="#stats" aria-label="下へスクロール">
+      <a className="hero-scroll" href="#story" aria-label="下へスクロール">
         <span />
       </a>
     </section>
   )
 }
 
-// カウントアップする数値
-function StatNum({
-  value,
-  comma,
+// 全画面ショーケース(NOT A HOTEL風の写真主役セクション)
+function Showcase() {
+  return (
+    <section id="story" className="showcase" aria-label="私たちが目指す体験">
+      {showcase.map((s) => (
+        <ShowcasePanel key={s.en} {...s} />
+      ))}
+    </section>
+  )
+}
+
+function ShowcasePanel({
+  en,
+  title,
+  body,
+  image,
 }: {
-  value: number
-  comma?: boolean
+  en: string
+  title: string
+  body: string
+  image: string
 }) {
-  const ref = useRef<HTMLSpanElement>(null)
-  const [n, setN] = useState(0)
+  const ref = useRef<HTMLDivElement>(null)
+  const [shown, setShown] = useState(false)
   useEffect(() => {
     const el = ref.current
     if (!el) return
     if (prefersReduced()) {
-      setN(value)
+      setShown(true)
       return
     }
     const io = new IntersectionObserver(
       (entries) => {
-        if (!entries[0].isIntersecting) return
-        io.disconnect()
-        const dur = 1600
-        const start = performance.now()
-        const tick = (t: number) => {
-          const p = Math.min((t - start) / dur, 1)
-          const eased = 1 - Math.pow(1 - p, 3)
-          setN(Math.round(value * eased))
-          if (p < 1) requestAnimationFrame(tick)
-        }
-        requestAnimationFrame(tick)
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            setShown(true)
+            io.unobserve(e.target)
+          }
+        })
       },
-      { threshold: 0.5 },
+      { threshold: 0.25 },
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [value])
-  return <span ref={ref}>{comma ? n.toLocaleString('en-US') : n}</span>
-}
+  }, [])
 
-function Stats() {
   return (
-    <section id="stats" className="stats-band">
-      <div className="stats-grid">
-        {stats.map((s, i) => (
-          <Reveal key={s.label} className="stat" delay={i * 100}>
-            <p className="stat-num">
-              <StatNum value={s.value} comma={s.comma} />
-              <span className="stat-unit">{s.unit}</span>
-            </p>
-            <p className="stat-label">{s.label}</p>
-          </Reveal>
-        ))}
+    <div ref={ref} className={`showcase-panel ${shown ? 'is-shown' : ''}`}>
+      <img className="showcase-img" src={image} alt="" loading="lazy" />
+      <div className="showcase-shade" aria-hidden="true" />
+      <div className="showcase-caption">
+        <p className="showcase-en">{en}</p>
+        <h2 className="showcase-title">{title}</h2>
+        <p className="showcase-body">{body}</p>
       </div>
-    </section>
+    </div>
   )
 }
 
@@ -505,7 +529,7 @@ function App() {
       <Header />
       <main>
         <Hero />
-        <Stats />
+        <Showcase />
         <Services />
         <Properties />
         <About />

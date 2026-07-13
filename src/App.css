@@ -243,22 +243,58 @@ body::after {
     linear-gradient(180deg, #070b16 0%, var(--bg-1) 42%, var(--bg-2) 100%);
 }
 
-/* 函館夜景の背景写真 + 可読性のための暗いオーバーレイ */
+/* 切り替わる背景写真(クロスフェード + ゆっくりズーム) */
 .hero-bg {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image:
-    linear-gradient(
-      180deg,
-      rgba(6, 9, 18, 0.68) 0%,
-      rgba(8, 12, 24, 0.8) 52%,
-      rgba(8, 12, 24, 0.95) 100%
-    ),
-    url('/images/hakodate-night.jpg');
+  overflow: hidden;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
   background-size: cover;
-  background-position: center 38%;
+  background-position: center 55%;
   background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 2s ease;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
+  animation: kenburns 8.5s ease-out forwards;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+
+/* 可読性のための暗いオーバーレイ */
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 9, 18, 0.68) 0%,
+    rgba(8, 12, 24, 0.8) 52%,
+    rgba(8, 12, 24, 0.95) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide {
+    transition: none;
+    animation: none;
+  }
+  .hero-slide.is-active {
+    animation: none;
+  }
 }
 
 /* 星空(点描)と夜景の光 */
@@ -571,63 +607,89 @@ body::after {
   margin: 0;
 }
 
-/* ---------- 信用指標バンド ---------- */
-.stats-band {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: linear-gradient(180deg, var(--bg-2), var(--bg-1));
-}
-
-.stats-grid {
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding: 48px 24px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
-}
-
-.stat {
-  text-align: center;
+/* ---------- 全画面ショーケース(写真主役) ---------- */
+.showcase-panel {
   position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
 }
 
-.stat + .stat::before {
-  content: '';
+.showcase-img {
   position: absolute;
-  left: -10px;
-  top: 12%;
-  height: 76%;
-  width: 1px;
-  background: var(--line);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  transition: transform 2.4s cubic-bezier(0.16, 0.7, 0.2, 1);
 }
 
-.stat-num {
+.showcase-panel.is-shown .showcase-img {
+  transform: scale(1);
+}
+
+.showcase-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(8, 12, 24, 0.35), transparent 30%),
+    linear-gradient(180deg, transparent 42%, rgba(8, 12, 24, 0.82));
+  pointer-events: none;
+}
+
+.showcase-caption {
+  position: relative;
+  z-index: 1;
+  padding: 0 clamp(24px, 7vw, 96px) clamp(56px, 9vh, 110px);
+  max-width: 760px;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s ease 0.25s,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s;
+}
+
+.showcase-panel.is-shown .showcase-caption {
+  opacity: 1;
+  transform: none;
+}
+
+.showcase-en {
   font-family: var(--font-serif-en);
-  font-weight: 600;
-  font-size: clamp(2.2rem, 5vw, 3.4rem);
-  line-height: 1;
-  margin: 0 0 10px;
-  color: #fff;
-  background: linear-gradient(180deg, #fff 30%, var(--gold-soft));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.stat-unit {
-  font-size: 0.42em;
-  margin-left: 4px;
   color: var(--gold-soft);
-  -webkit-text-fill-color: var(--gold-soft);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.34em;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  margin: 0 0 14px;
 }
 
-.stat-label {
-  font-size: 0.82rem;
-  letter-spacing: 0.14em;
-  color: var(--text-sub);
+.showcase-title {
+  font-family: var(--font-mincho);
+  font-weight: 600;
+  font-size: clamp(1.7rem, 4.4vw, 3rem);
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  color: #fff;
+  margin: 0 0 14px;
+  text-shadow: 0 2px 26px rgba(0, 0, 0, 0.6);
+}
+
+.showcase-body {
+  color: rgba(238, 241, 248, 0.85);
+  font-size: 0.98rem;
+  letter-spacing: 0.04em;
   margin: 0;
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase-img,
+  .showcase-caption {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
 }
 
 /* ---------- 展開エリア(流れるストリップ) ---------- */
@@ -1017,16 +1079,6 @@ body::after {
 
   .about-table th {
     width: 36%;
-  }
-
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 34px 12px;
-    padding: 40px 20px;
-  }
-
-  .stat + .stat::before {
-    display: none;
   }
 
   .reach-move {
