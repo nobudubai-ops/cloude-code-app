@@ -967,6 +967,18 @@ body::after {
 
 .about-table td {
   color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.about-table td a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--gold-dim);
+  text-underline-offset: 4px;
+}
+
+.about-table td a:hover {
+  color: var(--gold-soft);
 }
 
 /* ---------- contact form ---------- */
