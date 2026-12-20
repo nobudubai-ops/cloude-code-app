@@ -15,7 +15,7 @@ export const company = {
     '北星グループは、北海道函館市を拠点に不動産の保有・賃貸・管理を行う会社です。地域に根ざした誠実な運営を大切にしています。',
 
   // ---- 会社概要(登記簿より。メール・電話は未回収のため●) ----
-  representative: '代表取締役 今津 遼也',
+  representative: '代表取締役 細坪 信人',
   address: '北海道函館市昭和町12番地11',
   established: '2021年（令和3年）10月',
   capital: '3,809万4,688円',
@@ -27,7 +27,7 @@ export const company = {
   ],
 
   // ---- 連絡先(電話は未回収のため●) ----
-  email: 'hokusei.group.ceo@gmail.com',
+  email: 'hokusei.group.co@gmail.com',
   tel: '●●●-●●●-●●●●',
 }
 
