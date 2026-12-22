@@ -421,10 +421,8 @@ function Properties() {
 function About() {
   const rows: [string, React.ReactNode][] = [
     ['会社名', company.name],
-    ['代表者', company.representative],
     ['所在地', company.address],
     ['設立', company.established],
-    ['資本金', company.capital],
     ['事業内容', company.business.join(' / ')],
     ['メール', <a key="email" href={`mailto:${company.email}`}>{company.email}</a>],
   ]
